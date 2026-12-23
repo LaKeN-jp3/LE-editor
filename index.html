@@ -33,6 +33,9 @@ video{width:min(100%,330px);aspect-ratio:9/16;margin:auto;border:6px solid #fff;
 ul,ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
 .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;align-items:center}
 .small{font-size:15px}
+.cr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.cr a{display:grid;gap:4px;align-content:start;background:#000;border:4px solid #fff;border-radius:14px;padding:16px 18px;text-decoration:none;overflow-wrap:anywhere}
+.cr a:hover{background:var(--army)}.cr b{font-size:21px}
 a{color:inherit}
 footer{background:#000}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -44,9 +47,10 @@ footer{background:#000}
   <div class="txt">
     <img class="logo" src="logo.png" alt="L&amp;E logo, LaKeN and Editing">
     <h1>Tired of editing your own videos?</h1>
-    <p>L&amp;E turns your game clips into an edited video, with stickers, sound effects and a beat. Drop in your clips, or let it find your NVIDIA ones.</p>
+    <p>L&amp;E turns your game clips into an edited video, with stickers, sound effects and a beat. Type what your video is about, and it edits your clips into it.</p>
     <a class="btn" href="LE.zip" download>Download L&amp;E free</a>
     <p class="small">For Windows 10 or 11, 64-bit. 23 MB zip. This is an early version.</p>
+    <p>Made by <a href="https://www.youtube.com/@LaKeN-j6g">LaKeN on YouTube</a></p>
   </div>
   <video src="promo.mp4" poster="promo.jpg" controls playsinline preload="none" aria-label="31 second video about L&amp;E"></video>
 </div></header>
@@ -57,13 +61,15 @@ footer{background:#000}
   <div class="txt">
     <h2>What it does for you</h2>
     <ul>
-      <li>Finds your NVIDIA Highlights clips</li>
-      <li>Adds stickers, words and sound effects</li>
-      <li>Makes the beat, with 6 to pick from</li>
-      <li>Cuts the quiet parts out of talking clips</li>
-      <li>Makes tall Shorts or wide videos</li>
-    </ul>
-    <p>In a hurry? Press "Do it all for me" and it picks everything.</p>
+      <li>Makes a video from your idea, using clips you recorded</li>
+      <li>Works with Fortnite, Minecraft, Roblox, Valorant, any other game, or real life</li>
+      <li>Gives you video ideas when you're stuck</li>
+      <li>Adds stickers, words, sound effects and zooms</li>
+      <li>Has 9 songs made for it, or use your own</li>
+      <li>Puts your voice over on top</li>
+      <li>Makes Shorts and long videos, and cuts the quiet parts</li>
+      <li>Makes a thumbnail, title and tags for you</li>    </ul>
+    <p>First time? A quick tutorial shows you around, and you can skip it.</p>
   </div>
 </div></section>
 
@@ -76,6 +82,12 @@ footer{background:#000}
 <section class="band pinkb"><div class="in">
   <div class="txt"><h2>There's a girls pack too</h2><p>Switch packs at the top and the whole program turns pink.</p></div>
   <div class="st" id="pink"></div>
+</div></section>
+
+<section class="band purple" id="creators"><div class="in">
+  <div class="txt"><h2>Creators who use L&amp;E</h2>
+  <p>Want to be here? Download L&amp;E, press "Creators" and add your YouTube or TikTok. LaKeN checks each one first.</p></div>
+  <div class="cr" id="people"></div>
 </div></section>
 
 <section class="band"><div class="in two">
@@ -115,6 +127,12 @@ const show=(id,names)=>{document.getElementById(id).innerHTML=names.map(n=>`<img
 show('green',['One pumped','Too easy','Cooked','Goodnight','Skill issue','Bro what']);
 show('pink',['Slay','Girl bye','Main character','The audacity','Girlboss','Bow']);
 }
-</script>
+{
+// creators.txt: one per line, name | link | what they post. Only YouTube and TikTok channel links are shown.
+const ok=/^https:\/\/www\.(youtube\.com\/(@[\w.\-]{2,40}|channel\/UC[\w\-]{22})|tiktok\.com\/@[\w.\-]{2,40})$/,box=document.getElementById("people");
+const show=list=>{box.textContent="";for(const [name,link,about] of list){const a=document.createElement("a"),b=document.createElement("b"),s=document.createElement("span"),p=document.createElement("span");a.href=link;a.target="_blank";a.rel="noopener nofollow";b.textContent=name.slice(0,40);s.textContent=link.includes("tiktok.com")?"TikTok":"YouTube";s.className="small";p.textContent=(about||"").slice(0,90);a.append(b,s,p);box.append(a)}};
+const me=["LaKeN","https://www.youtube.com/@LaKeN-j6g","Made L&E. Fortnite videos, memes and challenges."];show([me]);
+fetch("creators.txt",{cache:"no-cache"}).then(r=>r.ok?r.text():"").then(t=>{const l=t.split("\n").map(x=>x.split("|").map(y=>y.trim())).filter(x=>x[0]&&!x[0].startsWith("#")&&ok.test(x[1]||""));if(l.length)show(l)}).catch(()=>{});
+}</script>
 </body>
 </html>
