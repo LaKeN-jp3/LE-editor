@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>L&amp;E for phones</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Pick clips on your phone and L&amp;E turns them into a Short with zooms, words, stickers, sounds and a beat.">
+<meta name="theme-color" content="#0b0d08">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="L&amp;E">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <img src="icon-192.png" alt="" width="36" height="36">
+  <b>L&amp;E</b>
+  <button id="install" class="quiet" hidden>Add to phone</button>
+</header>
+
+<main>
+  <section id="empty">
+    <div class="fan" aria-hidden="true"><img data-s="big-w" alt=""><img data-s="goodnight" alt=""><img data-s="sit-down" alt=""></div>
+    <h1>Pick a clip. Get an edit.</h1>
+    <p>L&amp;E finds the big moment and adds the zooms, words, stickers, sounds and a beat.</p>
+    <label class="go" for="files">Choose clips</label>
+    <p class="fine">Your clips stay on your phone. Nothing gets uploaded.</p>
+  </section>
+
+  <section id="work" hidden>
+    <label class="field"><span>Title</span><input id="title" maxlength="40" autocomplete="off" placeholder="Shows at the start of your Short"></label>
+    <fieldset><legend>Style</legend><div class="pick" id="styles"></div><p class="fine" id="styleSays"></p></fieldset>
+    <fieldset><legend>Music</legend><div class="pick" id="beats"></div></fieldset>
+    <label class="switch"><input type="checkbox" id="fit"><i></i><span>Show the whole clip, don't crop the sides</span></label>
+    <div class="head"><h2 id="count"></h2><label class="quiet" for="files">Add clips</label></div>
+    <p class="fine">Drag the line to the moment that should hit.</p>
+    <ol id="clips"></ol>
+  </section>
+  <input id="files" type="file" accept="video/*" multiple>
+</main>
+
+<div id="bar" hidden><p id="says" role="status"></p><button id="make" class="go">Make my Short</button></div>
+
+<div id="stage" hidden role="dialog" aria-modal="true" aria-label="Your Short">
+  <div class="tv"><canvas id="screen" width="1080" height="1920"></canvas><video id="result" playsinline loop controls hidden></video></div>
+  <div class="under">
+    <div id="making"><p id="progressSays" role="status">Getting ready</p><div class="meter"><i id="meter"></i></div><button id="stop" class="quiet">Stop</button></div>
+    <div id="done" hidden><button id="save" class="go">Save or share</button><div class="two"><button id="shuffle" class="quiet">Remix it</button><button id="back" class="quiet">Back to clips</button></div><p class="fine" id="saveSays" role="status"></p></div>
+  </div>
+</div>
+
+<dialog id="how"><h2>Put L&amp;E on your home screen</h2><p id="howSays"></p><button class="go" id="howOk">Got it</button></dialog>
+<script src="pack.js"></script><script src="app.js"></script>
+</body>
+</html>
