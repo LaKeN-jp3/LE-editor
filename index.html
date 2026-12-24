@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>L&amp;E video editor</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="L&amp;E is a free Windows video editor that turns your game clips into a finished Short or long video, with memes, words, sounds and music.">
+<meta name="description" content="L&amp;E is a free Windows video editor that turns your game clips into a finished Short or long video, with memes, captions, sounds and music.">
 <meta property="og:title" content="L&amp;E, the video editor that edits for you">
 <meta property="og:description" content="Drop in your clips and get a finished video. Free for Windows.">
 <meta property="og:image" content="https://laken-jp3.github.io/LE-editor/screen2.jpg">
@@ -76,6 +76,12 @@ a{color:inherit;text-underline-offset:3px}
 .pro{background:var(--purple)}
 .pro .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .pro ul{padding-left:20px;display:grid;gap:8px}
+.aura{background:#0b0c07}
+.aura .w{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.aura video{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:22px;border:1px solid #ffffff2e;background:#000;margin:auto}
+.aura .shot{margin-top:12px}
+.styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;width:100%}
+.styles div{border-top:2px solid var(--line);padding-top:12px}
 .price{font-size:44px;font-weight:800;line-height:1}
 .price span{font-size:17px;font-weight:500;color:#d9cff2}
 .pro .fine{font-size:15px;color:#d9cff2}
@@ -105,7 +111,7 @@ footer nav a{padding-block:8px}
 footer p{max-width:80ch}
 
 @media(max-width:860px){
- .hero .w,.packs .w,.pro .w,.get .w{grid-template-columns:minmax(0,1fr)}
+ .hero .w,.packs .w,.pro .w,.get .w,.aura .w{grid-template-columns:minmax(0,1fr)}
  .top nav{display:none}
  .pic .shot{width:100%}
  .pic{padding-bottom:70px}
@@ -121,7 +127,7 @@ footer p{max-width:80ch}
 <body>
 <header class="top"><div class="w">
   <a class="brand" href="#top"><img src="logo.png" alt="" width="38" height="38">L&amp;E</a>
-  <nav aria-label="Main"><a href="#how">How it works</a><a href="#packs">Memes</a><a href="#pro">Pro</a><a href="#creators">Creators</a><a href="#install">Help</a></nav>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#aura">Aura edits</a><a href="#packs">Memes</a><a href="#pro">Pro</a><a href="#creators">Creators</a><a href="#install">Help</a></nav>
   <a class="btn" href="https://github.com/LaKeN-jp3/LE-editor/releases/latest/download/LE-Setup.exe">Download</a>
 </div></header>
 
@@ -129,9 +135,9 @@ footer p{max-width:80ch}
 <section class="hero"><div class="w">
   <div class="stack">
     <h1>Drop in your clips.<br>Get a finished video.</h1>
-    <p>L&amp;E finds the big moments, then adds the zooms, words, memes, sounds and music for you.</p>
+    <p>L&amp;E finds the big moments, then adds the zooms, memes, captions, sounds and music for you.</p>
     <a class="btn" href="https://github.com/LaKeN-jp3/LE-editor/releases/latest/download/LE-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download free for Windows</a>
-    <p class="fine">Version 2.2, 24 MB. Windows 10 or 11, 64-bit.</p>
+    <p class="fine">Version 2.3, 28 MB. Windows 10 or 11, 64-bit.</p>
   </div>
   <figure class="pic">
     <img class="shot" src="screen2.jpg" width="1500" height="914" alt="The L&amp;E Create screen: seven game clips, a title box, Short or Long video, a music menu and a Make video button">
@@ -151,16 +157,30 @@ footer p{max-width:80ch}
   </ol>
 </div></section>
 
+<section class="band aura" id="aura"><div class="w">
+  <video src="aura.mp4" poster="aura-poster.jpg" controls loop playsinline preload="none" aria-label="An Aura edit that L&amp;E made from four game clips. It has flashing lights"></video>
+  <div class="stack"><h2>Aura edits, on the beat</h2><p class="soft">Black and white until it hits. Then slow motion, glow and an aura counter that goes up with every kill.</p><p class="soft">Add your own song and L&amp;E finds the beat. Want a TikTok or Shorts sound? Tap along, and add the real one when you post.</p><p class="soft" style="font-size:15px">Aura edits have flashing lights.</p>
+  <img class="shot" src="aura-screen.jpg" width="1500" height="914" loading="lazy" alt="The Aura edits tab in L&amp;E with game clips, a glow color and a music menu"></div>
+</div></section>
+
+<section class="band packs"><div class="w">
+  <div class="stack"><h2>Captions of what you say</h2><p class="soft">Turn it on and your talking shows up word by word. If a word comes out wrong, fix it and make the video again.</p><p class="soft" style="font-size:15px">English only for now. It works on your PC after one free 60 MB download.</p></div>
+  <img class="shot" src="captions.jpg" width="1280" height="720" loading="lazy" alt="A game video with the caption: so we are back">
+</div></section>
+
 <section class="band edit"><div class="w">
   <div class="stack"><h2>Want control? Open the Editor</h2><p class="soft">Change every meme, word, sound and song, and preview one clip before you make the whole thing.</p></div>
   <img class="shot" src="editor.jpg" width="1500" height="914" loading="lazy" alt="The L&amp;E Editor screen: a clip list, a preview, word and sound settings, a sticker picker and video settings">
   <div class="feat">
     <div><h3>Any game, or real life</h3><p class="soft">Fortnite, Minecraft, Roblox, Valorant or your own camera.</p></div>
+    <div><h3>Pick a style</h3><p class="soft">Memes, Montage, Chaos, Clean or Aura. Each one edits differently.</p></div>
     <div><h3>9 songs included</h3><p class="soft">Made for L&amp;E. You can add your own songs too.</p></div>
     <div><h3>Cuts the quiet parts</h3><p class="soft">Long recordings get trimmed down to the good bits.</p></div>
     <div><h3>Voice over</h3><p class="soft">Record your voice or add a file, right in the program.</p></div>
     <div><h3>Video ideas</h3><p class="soft">Stuck? L&amp;E gives you ideas, and can build one from your clips.</p></div>
     <div><h3>Saves by itself</h3><p class="soft">Close it any time and open your last video later.</p></div>
+    <div><h3>Updates in one click</h3><p class="soft">From version 2.3 on, L&amp;E gets new versions for you.</p></div>
+    <div><h3>Thumbnail and title</h3><p class="soft">Made for you when the video is done, with tags to paste.</p></div>
   </div>
 </div></section>
 
@@ -227,7 +247,7 @@ footer p{max-width:80ch}
 
 <footer><div class="w">
   <nav aria-label="Footer"><a href="https://www.youtube.com/@LaKeN-j6g">LaKeN on YouTube</a><a href="https://github.com/LaKeN-jp3/LE-editor/releases">All versions</a><a href="https://lakenbarrow.gumroad.com/l/le-pro">Pro pack</a></nav>
-  <p>Made by LaKeN. L&amp;E isn't made by or connected to NVIDIA, Epic Games, YouTube or the games shown here. It uses <a href="https://ffmpeg.org">FFmpeg</a>, free software under the GPL version 3.</p>
+  <p>Made by LaKeN. L&amp;E isn't made by or connected to NVIDIA, Epic Games, YouTube or the games shown here. It uses <a href="https://ffmpeg.org">FFmpeg</a>, free software under the GPL version 3, and <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> for captions.</p>
 </div></footer>
 <script>
 {
