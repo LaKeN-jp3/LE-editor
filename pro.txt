@@ -1,3 +1,3 @@
 product=P0s5fxwlQZE4kx7OIXdPXw==
 link=https://lakenbarrow.gumroad.com/l/le-pro
-price=$1.99
+price=$2.99
